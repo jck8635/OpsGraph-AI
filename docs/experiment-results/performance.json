@@ -1,0 +1,14 @@
+{
+  "simulated_io": {
+    "operations": 12,
+    "delay_ms": 10,
+    "sequential_ms": 260.7380999979796,
+    "concurrent_ms": 17.837899998994544
+  },
+  "numpy": {
+    "items": 100000,
+    "loop_ms": 8.645900008559693,
+    "vector_ms": 0.09945000056177378,
+    "conditions": "Preallocated array, median of 12"
+  }
+}

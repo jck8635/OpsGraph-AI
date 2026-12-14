@@ -1,0 +1,13 @@
+.venv*/
+.env
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.runtime/
+models/*.joblib
+models/*.pt
+data/*.csv
+data/*.sqlite*
+playwright-report/
+test-results/

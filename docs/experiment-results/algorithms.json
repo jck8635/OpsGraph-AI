@@ -1,0 +1,68 @@
+{
+  "conditions": "Adjacency construction included, 1 warmup and 12 local repetitions (median).",
+  "rows": [
+    {
+      "nodes": 100,
+      "depth": 1,
+      "reachable": 3,
+      "bfs_ms": 0.02955000672955066,
+      "dfs_ms": 0.030499999411404133
+    },
+    {
+      "nodes": 100,
+      "depth": 3,
+      "reachable": 32,
+      "bfs_ms": 0.0650000074529089,
+      "dfs_ms": 0.039849997847341
+    },
+    {
+      "nodes": 100,
+      "depth": 5,
+      "reachable": 88,
+      "bfs_ms": 0.06564999785041437,
+      "dfs_ms": 0.14460000238614157
+    },
+    {
+      "nodes": 1000,
+      "depth": 1,
+      "reachable": 3,
+      "bfs_ms": 0.5351999934646301,
+      "dfs_ms": 0.34500000037951395
+    },
+    {
+      "nodes": 1000,
+      "depth": 3,
+      "reachable": 36,
+      "bfs_ms": 0.3734499987331219,
+      "dfs_ms": 0.3529500027070753
+    },
+    {
+      "nodes": 1000,
+      "depth": 5,
+      "reachable": 251,
+      "bfs_ms": 0.41354999848408625,
+      "dfs_ms": 0.44040000648237765
+    },
+    {
+      "nodes": 10000,
+      "depth": 1,
+      "reachable": 3,
+      "bfs_ms": 3.8859499982208945,
+      "dfs_ms": 3.7158499981160276
+    },
+    {
+      "nodes": 10000,
+      "depth": 3,
+      "reachable": 36,
+      "bfs_ms": 3.312649998406414,
+      "dfs_ms": 3.4204000039608218
+    },
+    {
+      "nodes": 10000,
+      "depth": 5,
+      "reachable": 289,
+      "bfs_ms": 3.40324999706354,
+      "dfs_ms": 3.2855999961611815
+    }
+  ]
+}

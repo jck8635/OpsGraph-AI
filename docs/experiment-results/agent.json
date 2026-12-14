@@ -1,0 +1,7 @@
+{
+  "conditions": "Mock provider, same tools and report, LangGraph checkpoint enabled, median of 12.",
+  "median_ms": {
+    "python": 7.627699997101445,
+    "langgraph": 11.361899996700231
+  }
+}

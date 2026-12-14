@@ -1,0 +1,647 @@
+{
+  "model": "qwen3:1.7b",
+  "provider": "ollama",
+  "conditions": "Extractive answers, fixed evidence IDs, exact quotation checks. Timings include model load if applicable. Exact evidence set and quotation are proxies for answer correctness and faithfulness.",
+  "modes": {
+    "vector": {
+      "exact_evidence_correctness": 0.25,
+      "verbatim_quote_faithfulness": 1,
+      "unsupported_answer_rate": 0,
+      "mean_total_ms": 13625.207175000469,
+      "input_tokens": 1098,
+      "output_tokens": 727,
+      "rows": [
+        {
+          "category": "manual",
+          "expected": [
+            "memory"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "memory",
+              "quote": "Compare baseline memory and eviction counters. Inspect retention and key expirations."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 16.817199997603893,
+          "total_ms": 44404.85049999552,
+          "input_tokens": 127,
+          "output_tokens": 77,
+          "graph_backend": null
+        },
+        {
+          "category": "dependency",
+          "expected": [
+            "db"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "errors",
+              "quote": "Group 5xx errors by endpoint and correlate upstream timeouts."
+            },
+            {
+              "id": "cpu",
+              "quote": "Compare CPU and request rate. Inspect expensive API handlers and review capacity."
+            },
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            },
+            {
+              "id": "memory",
+              "quote": "Compare baseline memory and eviction counters. Inspect retention and key expirations."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 2.399300006800331,
+          "total_ms": 12828.01909999398,
+          "input_tokens": 159,
+          "output_tokens": 130,
+          "graph_backend": null
+        },
+        {
+          "category": "impact",
+          "expected": [
+            "db",
+            "db-log"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "db-log",
+              "quote": "Synthetic sample: connection acquisition exceeded its latency budget."
+            },
+            {
+              "id": "db",
+              "quote": "Inspect connection pool wait time and slow queries. Compare PostgreSQL latency."
+            },
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 1.6062000067904592,
+          "total_ms": 13656.29070000432,
+          "input_tokens": 161,
+          "output_tokens": 131,
+          "graph_backend": null
+        },
+        {
+          "category": "multi_hop",
+          "expected": [
+            "gradual"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "gradual",
+              "quote": "Historical simulation showed latency growing over an hour. Compare recent percentiles with baseline."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            },
+            {
+              "id": "db-log",
+              "quote": "Synthetic sample: connection acquisition exceeded its latency budget."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 1.5639000048395246,
+          "total_ms": 13989.4701000012,
+          "input_tokens": 167,
+          "output_tokens": 136,
+          "graph_backend": null
+        },
+        {
+          "category": "history",
+          "expected": [
+            "gradual"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "gradual",
+              "quote": "Historical simulation showed latency growing over an hour. Compare recent percentiles with baseline."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "db-log",
+              "quote": "Synthetic sample: connection acquisition exceeded its latency budget."
+            },
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 1.5185999945970252,
+          "total_ms": 13116.533199994592,
+          "input_tokens": 166,
+          "output_tokens": 136,
+          "graph_backend": null
+        },
+        {
+          "category": "compound",
+          "expected": [
+            "compound",
+            "memory"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "memory",
+              "quote": "Compare baseline memory and eviction counters. Inspect retention and key expirations."
+            },
+            {
+              "id": "errors",
+              "quote": "Group 5xx errors by endpoint and correlate upstream timeouts."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 1.7023000109475106,
+          "total_ms": 9841.478600006667,
+          "input_tokens": 146,
+          "output_tokens": 105,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown",
+          "expected": [],
+          "quoted_evidence": [],
+          "exact_evidence_correct": true,
+          "supported_quote_fraction": null,
+          "unsupported_answer": false,
+          "retrieval_ms": 1.4832000015303493,
+          "total_ms": 734.7160000063013,
+          "input_tokens": 86,
+          "output_tokens": 6,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown_with_service",
+          "expected": [],
+          "quoted_evidence": [],
+          "exact_evidence_correct": true,
+          "supported_quote_fraction": null,
+          "unsupported_answer": false,
+          "retrieval_ms": 1.8895999965025112,
+          "total_ms": 430.2992000011727,
+          "input_tokens": 86,
+          "output_tokens": 6,
+          "graph_backend": null
+        }
+      ]
+    },
+    "graph": {
+      "exact_evidence_correctness": 0.25,
+      "verbatim_quote_faithfulness": 0.7142857142857143,
+      "unsupported_answer_rate": 0.375,
+      "mean_total_ms": 6884.7569250028755,
+      "input_tokens": 1091,
+      "output_tokens": 549,
+      "rows": [
+        {
+          "category": "manual",
+          "expected": [
+            "memory"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "evidence_1",
+              "quote": "Compare baseline memory and eviction counters. Inspect retention and key expirations."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 0,
+          "unsupported_answer": true,
+          "retrieval_ms": 528.2308000023477,
+          "total_ms": 5010.558900001342,
+          "input_tokens": 104,
+          "output_tokens": 45,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "dependency",
+          "expected": [
+            "db"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "db",
+              "quote": "Inspect connection pool wait time and slow queries. Compare PostgreSQL latency."
+            }
+          ],
+          "exact_evidence_correct": true,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 15.754199994262308,
+          "total_ms": 3803.8762000069255,
+          "input_tokens": 159,
+          "output_tokens": 39,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "impact",
+          "expected": [
+            "db",
+            "db-log"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "db-log",
+              "quote": "Synthetic sample: connection acquisition exceeded its latency budget."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 14.300800001365133,
+          "total_ms": 4172.696000008727,
+          "input_tokens": 156,
+          "output_tokens": 38,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "multi_hop",
+          "expected": [
+            "gradual"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            },
+            {
+              "id": "cpu",
+              "quote": "Compare CPU and request rate. Inspect expensive API handlers and review capacity."
+            },
+            {
+              "id": "errors",
+              "quote": "Group 5xx errors by endpoint and correlate upstream timeouts."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 15.28859999962151,
+          "total_ms": 13324.559999993653,
+          "input_tokens": 164,
+          "output_tokens": 133,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "history",
+          "expected": [
+            "gradual"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "e1",
+              "quote": "Historical simulation showed latency growing over an hour. Compare recent percentiles with baseline."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 0,
+          "unsupported_answer": true,
+          "retrieval_ms": 9.861400001682341,
+          "total_ms": 3333.355200011283,
+          "input_tokens": 110,
+          "output_tokens": 44,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "compound",
+          "expected": [
+            "compound",
+            "memory"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "memory",
+              "quote": "Compare baseline memory and eviction counters. Inspect retention and key expirations."
+            },
+            {
+              "id": "gradual",
+              "quote": "Historical simulation showed latency growing over an hour. Compare recent percentiles with baseline."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 15.063800005009398,
+          "total_ms": 11032.425900004455,
+          "input_tokens": 152,
+          "output_tokens": 111,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "unknown",
+          "expected": [],
+          "quoted_evidence": [],
+          "exact_evidence_correct": true,
+          "supported_quote_fraction": null,
+          "unsupported_answer": false,
+          "retrieval_ms": 1.5050999936647713,
+          "total_ms": 1054.1368999984115,
+          "input_tokens": 86,
+          "output_tokens": 6,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown_with_service",
+          "expected": [],
+          "quoted_evidence": [
+            {
+              "id": "cpu",
+              "quote": "Compare CPU and request rate. Inspect expensive API handlers and review capacity."
+            },
+            {
+              "id": "errors",
+              "quote": "Group 5xx errors by endpoint and correlate upstream timeouts."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "db",
+              "quote": "Inspect connection pool wait time and slow queries. Compare PostgreSQL latency."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": true,
+          "retrieval_ms": 17.235399995115586,
+          "total_ms": 13346.446299998206,
+          "input_tokens": 160,
+          "output_tokens": 133,
+          "graph_backend": "neo4j"
+        }
+      ]
+    },
+    "hybrid": {
+      "exact_evidence_correctness": 0.25,
+      "verbatim_quote_faithfulness": 1,
+      "unsupported_answer_rate": 0.125,
+      "mean_total_ms": 9469.73377500035,
+      "input_tokens": 1194,
+      "output_tokens": 797,
+      "rows": [
+        {
+          "category": "manual",
+          "expected": [
+            "memory"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "memory",
+              "quote": "Compare baseline memory and eviction counters. Inspect retention and key expirations."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 12.333799997577444,
+          "total_ms": 6708.806399998139,
+          "input_tokens": 127,
+          "output_tokens": 77,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "dependency",
+          "expected": [
+            "db"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "db",
+              "quote": "Inspect connection pool wait time and slow queries. Compare PostgreSQL latency."
+            }
+          ],
+          "exact_evidence_correct": true,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 18.34969999617897,
+          "total_ms": 3567.409099996439,
+          "input_tokens": 159,
+          "output_tokens": 39,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "impact",
+          "expected": [
+            "db",
+            "db-log"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            },
+            {
+              "id": "db-log",
+              "quote": "Synthetic sample: connection acquisition exceeded its latency budget."
+            },
+            {
+              "id": "db",
+              "quote": "Inspect connection pool wait time and slow queries. Compare PostgreSQL latency."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 15.805799994268455,
+          "total_ms": 12375.235500003328,
+          "input_tokens": 161,
+          "output_tokens": 131,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "multi_hop",
+          "expected": [
+            "gradual"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "gradual",
+              "quote": "Historical simulation showed latency growing over an hour. Compare recent percentiles with baseline."
+            },
+            {
+              "id": "db-log",
+              "quote": "Synthetic sample: connection acquisition exceeded its latency budget."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 26.66420000605285,
+          "total_ms": 12595.683400009875,
+          "input_tokens": 167,
+          "output_tokens": 136,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "history",
+          "expected": [
+            "gradual"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "gradual",
+              "quote": "Historical simulation showed latency growing over an hour. Compare recent percentiles with baseline."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "db-log",
+              "quote": "Synthetic sample: connection acquisition exceeded its latency budget."
+            },
+            {
+              "id": "traffic",
+              "quote": "Compare request volume, latency and error rate before proposing rate limiting."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 11.605800013057888,
+          "total_ms": 12571.288000006462,
+          "input_tokens": 166,
+          "output_tokens": 136,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "compound",
+          "expected": [
+            "compound",
+            "memory"
+          ],
+          "quoted_evidence": [
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "memory",
+              "quote": "Compare baseline memory and eviction counters. Inspect retention and key expirations."
+            },
+            {
+              "id": "errors",
+              "quote": "Group 5xx errors by endpoint and correlate upstream timeouts."
+            },
+            {
+              "id": "gradual",
+              "quote": "Historical simulation showed latency growing over an hour. Compare recent percentiles with baseline."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": false,
+          "retrieval_ms": 13.339700002688915,
+          "total_ms": 13532.429200000479,
+          "input_tokens": 168,
+          "output_tokens": 139,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "unknown",
+          "expected": [],
+          "quoted_evidence": [],
+          "exact_evidence_correct": true,
+          "supported_quote_fraction": null,
+          "unsupported_answer": false,
+          "retrieval_ms": 2.1807000011904165,
+          "total_ms": 1230.7434999966063,
+          "input_tokens": 86,
+          "output_tokens": 6,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown_with_service",
+          "expected": [],
+          "quoted_evidence": [
+            {
+              "id": "cpu",
+              "quote": "Compare CPU and request rate. Inspect expensive API handlers and review capacity."
+            },
+            {
+              "id": "errors",
+              "quote": "Group 5xx errors by endpoint and correlate upstream timeouts."
+            },
+            {
+              "id": "compound",
+              "quote": "In simulation, CPU pressure and downstream timeouts coincided. Check LLM latency and Redis memory."
+            },
+            {
+              "id": "db",
+              "quote": "Inspect connection pool wait time and slow queries. Compare PostgreSQL latency."
+            }
+          ],
+          "exact_evidence_correct": false,
+          "supported_quote_fraction": 1,
+          "unsupported_answer": true,
+          "retrieval_ms": 12.091599986888468,
+          "total_ms": 13176.275099991472,
+          "input_tokens": 160,
+          "output_tokens": 133,
+          "graph_backend": "neo4j"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OpsGraph API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "python": "${workspaceFolder}/.venv312/Scripts/python.exe",
+      "args": ["backend.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "OpsGraph frontend",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}/frontend",
+      "preLaunchTask": "OpsGraph: frontend"
+    }
+  ],
+  "compounds": [{"name": "OpsGraph full stack", "configurations": ["OpsGraph API", "OpsGraph frontend"], "stopAll": true}]
+}

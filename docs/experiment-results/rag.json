@@ -1,0 +1,420 @@
+{
+  "conditions": "8 synthetic documents, service supplied as metadata, 12 repeats, no generation.",
+  "modes": {
+    "vector": {
+      "recall_at_4": 0.8333333333333334,
+      "mrr": 0.8333333333333334,
+      "unknown_abstention_rate": 1.0,
+      "rows": [
+        {
+          "category": "manual",
+          "question": "redis memory leak eviction counters",
+          "expected": [
+            "memory"
+          ],
+          "retrieved": [
+            "memory",
+            "compound"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 0.6343999993987381,
+          "graph_backend": null
+        },
+        {
+          "category": "dependency",
+          "question": "What runbook covers the API database dependency?",
+          "expected": [
+            "db"
+          ],
+          "retrieved": [
+            "errors",
+            "cpu",
+            "traffic",
+            "memory"
+          ],
+          "recall_at_4": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": false,
+          "search_ms": 0.6064999979571439,
+          "graph_backend": null
+        },
+        {
+          "category": "impact",
+          "question": "Frontend downstream PostgreSQL connection issues and historical log",
+          "expected": [
+            "db",
+            "db-log"
+          ],
+          "retrieved": [
+            "db-log",
+            "db",
+            "traffic",
+            "compound"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 0.6502999967779033,
+          "graph_backend": null
+        },
+        {
+          "category": "multi_hop",
+          "question": "Frontend transitively reaches gradual LLM latency evidence",
+          "expected": [
+            "gradual"
+          ],
+          "retrieved": [
+            "gradual",
+            "compound",
+            "traffic",
+            "db-log"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 0.7337999995797873,
+          "graph_backend": null
+        },
+        {
+          "category": "history",
+          "question": "Historical LLM latency growing over an hour",
+          "expected": [
+            "gradual"
+          ],
+          "retrieved": [
+            "gradual",
+            "compound",
+            "db-log",
+            "traffic"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 1.0594999985187314,
+          "graph_backend": null
+        },
+        {
+          "category": "compound",
+          "question": "Compound degradation with downstream timeouts and Redis memory",
+          "expected": [
+            "compound",
+            "memory"
+          ],
+          "retrieved": [
+            "compound",
+            "memory",
+            "errors"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 0.9063999968930148,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown",
+          "question": "Quantum photonic transducer",
+          "expected": [],
+          "retrieved": [],
+          "recall_at_4": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "search_ms": 1.1871999959112145,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown_with_service",
+          "question": "Quantum photonic transducer",
+          "expected": [],
+          "retrieved": [],
+          "recall_at_4": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "search_ms": 0.724000004993286,
+          "graph_backend": null
+        }
+      ]
+    },
+    "graph": {
+      "recall_at_4": 0.75,
+      "mrr": 0.5833333333333334,
+      "unknown_abstention_rate": 0.5,
+      "rows": [
+        {
+          "category": "manual",
+          "question": "redis memory leak eviction counters",
+          "expected": [
+            "memory"
+          ],
+          "retrieved": [
+            "memory"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 7.071400003042072,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "dependency",
+          "question": "What runbook covers the API database dependency?",
+          "expected": [
+            "db"
+          ],
+          "retrieved": [
+            "errors",
+            "cpu",
+            "memory",
+            "db"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 0.25,
+          "abstained": false,
+          "search_ms": 8.868300006724894,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "impact",
+          "question": "Frontend downstream PostgreSQL connection issues and historical log",
+          "expected": [
+            "db",
+            "db-log"
+          ],
+          "retrieved": [
+            "traffic",
+            "cpu",
+            "errors",
+            "db-log"
+          ],
+          "recall_at_4": 0.5,
+          "reciprocal_rank": 0.25,
+          "abstained": false,
+          "search_ms": 7.888100000855047,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "multi_hop",
+          "question": "Frontend transitively reaches gradual LLM latency evidence",
+          "expected": [
+            "gradual"
+          ],
+          "retrieved": [
+            "traffic",
+            "cpu",
+            "errors",
+            "compound"
+          ],
+          "recall_at_4": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": false,
+          "search_ms": 7.10014999640407,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "history",
+          "question": "Historical LLM latency growing over an hour",
+          "expected": [
+            "gradual"
+          ],
+          "retrieved": [
+            "gradual"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 6.783999997423962,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "compound",
+          "question": "Compound degradation with downstream timeouts and Redis memory",
+          "expected": [
+            "compound",
+            "memory"
+          ],
+          "retrieved": [
+            "compound",
+            "memory",
+            "gradual"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 7.603999998536892,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "unknown",
+          "question": "Quantum photonic transducer",
+          "expected": [],
+          "retrieved": [],
+          "recall_at_4": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "search_ms": 0.87189998885151,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown_with_service",
+          "question": "Quantum photonic transducer",
+          "expected": [],
+          "retrieved": [
+            "cpu",
+            "errors",
+            "compound",
+            "db"
+          ],
+          "recall_at_4": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "search_ms": 7.655900008103345,
+          "graph_backend": "neo4j"
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_4": 1.0,
+      "mrr": 0.6805555555555555,
+      "unknown_abstention_rate": 0.5,
+      "rows": [
+        {
+          "category": "manual",
+          "question": "redis memory leak eviction counters",
+          "expected": [
+            "memory"
+          ],
+          "retrieved": [
+            "memory",
+            "compound"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 7.276049997017253,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "dependency",
+          "question": "What runbook covers the API database dependency?",
+          "expected": [
+            "db"
+          ],
+          "retrieved": [
+            "errors",
+            "cpu",
+            "memory",
+            "db"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 0.25,
+          "abstained": false,
+          "search_ms": 8.181949997378979,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "impact",
+          "question": "Frontend downstream PostgreSQL connection issues and historical log",
+          "expected": [
+            "db",
+            "db-log"
+          ],
+          "retrieved": [
+            "traffic",
+            "db-log",
+            "db",
+            "compound"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 0.5,
+          "abstained": false,
+          "search_ms": 7.954449996759649,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "multi_hop",
+          "question": "Frontend transitively reaches gradual LLM latency evidence",
+          "expected": [
+            "gradual"
+          ],
+          "retrieved": [
+            "traffic",
+            "compound",
+            "gradual",
+            "db-log"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "abstained": false,
+          "search_ms": 8.353550001629628,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "history",
+          "question": "Historical LLM latency growing over an hour",
+          "expected": [
+            "gradual"
+          ],
+          "retrieved": [
+            "gradual",
+            "compound",
+            "db-log",
+            "traffic"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 6.994600007601548,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "compound",
+          "question": "Compound degradation with downstream timeouts and Redis memory",
+          "expected": [
+            "compound",
+            "memory"
+          ],
+          "retrieved": [
+            "compound",
+            "memory",
+            "errors",
+            "gradual"
+          ],
+          "recall_at_4": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "search_ms": 7.029249994957354,
+          "graph_backend": "neo4j"
+        },
+        {
+          "category": "unknown",
+          "question": "Quantum photonic transducer",
+          "expected": [],
+          "retrieved": [],
+          "recall_at_4": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "search_ms": 0.647400003799703,
+          "graph_backend": null
+        },
+        {
+          "category": "unknown_with_service",
+          "question": "Quantum photonic transducer",
+          "expected": [],
+          "retrieved": [
+            "cpu",
+            "errors",
+            "compound",
+            "db"
+          ],
+          "recall_at_4": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "search_ms": 7.754450001812074,
+          "graph_backend": "neo4j"
+        }
+      ]
+    }
+  }
+}

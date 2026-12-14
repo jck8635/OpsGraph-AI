@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "OpsGraph: start", "type": "shell", "command": "./start.bat"},
+    {"label": "OpsGraph: stop", "type": "shell", "command": "./stop.bat"},
+    {"label": "OpsGraph: experiments", "type": "process", "command": "powershell", "args": ["-ExecutionPolicy", "Bypass", "-File", "scripts/experiments.ps1"]},
+    {"label": "OpsGraph: test", "type": "process", "command": "powershell", "args": ["-ExecutionPolicy", "Bypass", "-File", "scripts/test.ps1"]},
+    {"label": "OpsGraph: frontend", "type": "shell", "command": "npm.cmd --prefix frontend run dev", "isBackground": true, "problemMatcher": {"owner": "vite", "pattern": {"regexp": "^(.+):(\\d+):(\\d+): (.+)$", "file": 1, "line": 2, "column": 3, "message": 4}, "background": {"activeOnStart": true, "beginsPattern": "vite", "endsPattern": "Local:.*5173"}}}
+  ]
+}

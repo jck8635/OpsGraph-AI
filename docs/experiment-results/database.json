@@ -1,0 +1,109 @@
+{
+  "conditions": "Dedicated disposable benchmark labels. 1 warmup, 12 repeats, client roundtrip included.",
+  "rows": [
+    {
+      "nodes": 100,
+      "depth": 1,
+      "reachable": 3,
+      "postgres_ms": 0.6861499932711013,
+      "postgres_unindexed_ms": 0.7840499965823255,
+      "neo4j_ms": 18.60589999705553,
+      "python_bfs_ms": 0.08894999336916953
+    },
+    {
+      "nodes": 100,
+      "depth": 3,
+      "reachable": 32,
+      "postgres_ms": 1.2432500006980263,
+      "postgres_unindexed_ms": 0.8086999951046892,
+      "neo4j_ms": 15.758699999423698,
+      "python_bfs_ms": 0.04025000089313835
+    },
+    {
+      "nodes": 100,
+      "depth": 5,
+      "reachable": 88,
+      "postgres_ms": 1.0947500049951486,
+      "postgres_unindexed_ms": 0.9701999952085316,
+      "neo4j_ms": 20.360400005301926,
+      "python_bfs_ms": 0.06785000005038455
+    },
+    {
+      "nodes": 1000,
+      "depth": 1,
+      "reachable": 3,
+      "postgres_ms": 0.7130000012693927,
+      "postgres_unindexed_ms": 1.738150000164751,
+      "neo4j_ms": 11.616449999564793,
+      "python_bfs_ms": 0.344899992342107
+    },
+    {
+      "nodes": 1000,
+      "depth": 3,
+      "reachable": 36,
+      "postgres_ms": 1.058149995515123,
+      "postgres_unindexed_ms": 1.9357499986654148,
+      "neo4j_ms": 12.437349992978852,
+      "python_bfs_ms": 0.33629999234108254
+    },
+    {
+      "nodes": 1000,
+      "depth": 5,
+      "reachable": 251,
+      "postgres_ms": 1.7327000023215078,
+      "postgres_unindexed_ms": 2.3934999990160577,
+      "neo4j_ms": 20.343650001450442,
+      "python_bfs_ms": 0.4899500054307282
+    },
+    {
+      "nodes": 10000,
+      "depth": 1,
+      "reachable": 3,
+      "postgres_ms": 0.7570500019937754,
+      "postgres_unindexed_ms": 3.0921000070520677,
+      "neo4j_ms": 11.75974999932805,
+      "python_bfs_ms": 3.5288500002934597
+    },
+    {
+      "nodes": 10000,
+      "depth": 3,
+      "reachable": 36,
+      "postgres_ms": 0.88004999270197,
+      "postgres_unindexed_ms": 7.561600003100466,
+      "neo4j_ms": 12.170900001365226,
+      "python_bfs_ms": 4.365649998362642
+    },
+    {
+      "nodes": 10000,
+      "depth": 5,
+      "reachable": 289,
+      "postgres_ms": 1.386099997034762,
+      "postgres_unindexed_ms": 12.57410000107484,
+      "neo4j_ms": 19.540449997293763,
+      "python_bfs_ms": 3.2549000025028363
+    }
+  ],
+  "batch_reads": [
+    {
+      "nodes": 100,
+      "keys": 24,
+      "rows": 72,
+      "repeated_ms": 15.544750000117347,
+      "batch_ms": 0.8084500004770234
+    },
+    {
+      "nodes": 1000,
+      "keys": 24,
+      "rows": 72,
+      "repeated_ms": 14.590500002668705,
+      "batch_ms": 0.7192499979282729
+    },
+    {
+      "nodes": 10000,
+      "keys": 24,
+      "rows": 72,
+      "repeated_ms": 14.507299994875211,
+      "batch_ms": 0.7233500000438653
+    }
+  ]
+}
