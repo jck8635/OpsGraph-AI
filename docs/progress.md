@@ -30,5 +30,5 @@
 
 - OpenAI·Gemini는 어댑터만 구현했다. 실제 클라우드 키 호출은 미검증이며 API 키가 필요하다.
 - Prometheus, Grafana, 실제 서버 수집, AWS 배포, 추가 LLM·임베딩 비교와 k6는 미구현이다.
-- Dijkstra·PageRank, Polling·WebSocket은 정성 비교 범위다. GitHub Actions는 저장소 설정을 작성했고 원격 러너 실행 기록은 없다.
+- Dijkstra·PageRank, Polling·WebSocket은 정성 비교 범위다. GitHub Actions는 저장소 설정을 작성했고 GitHub Actions에서 Pytest 17건 통과(로컬 DB 통합 테스트 1건 건너뜀), 프런트엔드 빌드 성공, Playwright E2E 2건 통과를 확인했다.
 - 기본 시뮬레이션 전체가 한 날짜의 고정 시드에서 생성된다. 보고서 이력은 SQLite에 남고 승인 대기 상태는 API 프로세스 메모리에만 보존된다.
