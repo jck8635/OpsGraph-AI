@@ -25,6 +25,7 @@ Neo4j Aura 콘솔에서 **AuraDB Free** 전용 인스턴스를 만들고 접속 
 
 ```powershell
 $env:NEO4J_URI = Read-Host 'OpsGraph AuraDB neo4j+s:// 주소'
+$env:NEO4J_DATABASE = Read-Host '접속 파일의 NEO4J_DATABASE'
 $env:NEO4J_USER = 'neo4j'
 $auraPassword = Read-Host 'OpsGraph AuraDB 비밀번호' -AsSecureString
 $env:NEO4J_PASSWORD = [System.Net.NetworkCredential]::new('', $auraPassword).Password
@@ -32,7 +33,7 @@ try {
     .\.venv312\Scripts\python.exe -m backend.knowledge
     if ($LASTEXITCODE -ne 0) { throw 'Neo4j seed failed.' }
 }
-finally { Remove-Item Env:NEO4J_URI, Env:NEO4J_USER, Env:NEO4J_PASSWORD; $auraPassword.Dispose() }
+finally { Remove-Item Env:NEO4J_URI, Env:NEO4J_DATABASE, Env:NEO4J_USER, Env:NEO4J_PASSWORD; $auraPassword.Dispose() }
 ```
 
 시드 명령은 전용 DB에 합성 서비스·장애 근거를 적재한다. 개발 가상환경이 없다면 README의 로컬 설치를 먼저 진행한다. [AuraDB Free 한도](https://neo4j.com/docs/aura/quotas-and-limits/)
@@ -40,7 +41,7 @@ finally { Remove-Item Env:NEO4J_URI, Env:NEO4J_USER, Env:NEO4J_PASSWORD; $auraPa
 ## 3. Render 배포와 프런트엔드 연결
 
 1. Render에서 **New → Blueprint**를 선택하고 저장소의 `render.yaml`을 사용한다. 생성 목록에 **Docker Web Service / Free** 한 개만 있는지 확인한다.
-2. `OPSGRAPH_FRONTEND_ORIGIN`에 1단계의 실제 `https://…vercel.app` 주소를 입력한다. 끝에 슬래시를 붙이지 않는다. `NEO4J_URI`와 `NEO4J_PASSWORD`에는 2단계의 값을 입력한다. Aura 사용자명이 `neo4j`와 다르면 Render Environment에 `NEO4J_USER`도 추가한다.
+2. `OPSGRAPH_FRONTEND_ORIGIN`에 1단계의 실제 `https://…vercel.app` 주소를 입력한다. 끝에 슬래시를 붙이지 않는다. `NEO4J_URI`, `NEO4J_DATABASE`, `NEO4J_PASSWORD`에는 Aura의 접속 파일 값을 입력한다. Aura 사용자명이 `neo4j`와 다르면 Render Environment에 `NEO4J_USER`도 추가한다.
 3. 생성 후 Render에서 `https://…onrender.com/api/health`와 `/api/ready`가 응답하는지 확인한다. `/api/ready`의 503은 Neo4j 연결이나 시드 상태를 점검한다. Render는 `PORT`를 지정하며 Docker는 해당 포트에서 실행된다.
 4. Vercel의 **Settings → Environment Variables → Production**에 `VITE_OPSGRAPH_API_URL=https://…onrender.com`을 등록하고 재배포한다.
 5. Vercel 화면에서 Render 환경변수 `OPSGRAPH_DEMO_TOKEN`으로 로그인한다. 이 값은 시연 화면에서 입력하며 Vercel 환경변수에는 넣지 않는다. 대시보드와 그래프부터 확인한다. 기본 분석은 모의 응답이며 아래 연결을 끝낸 뒤 실제 Ollama로 바꾼다.

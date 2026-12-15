@@ -15,5 +15,7 @@ services:
         generateValue: true
       - key: NEO4J_URI
         sync: false
+      - key: NEO4J_DATABASE
+        sync: false
       - key: NEO4J_PASSWORD
         sync: false

@@ -30,6 +30,8 @@
 
 ## 남은 범위
 
+- OpsGraph 전용 AuraDB Free에 기존 합성 데이터 시드를 HTTPS Query API로 적재해 서비스 노드 6개와 근거 노드 8개를 확인했다. 이 인스턴스의 다운로드 파일이 별도 DB 이름을 제공하므로 Neo4j 질의와 공개 배포에 `NEO4J_DATABASE`를 연결했다.
+
 - 단기 AWS 시연을 위한 EC2 자동 중지 타이머 스크립트와 사용법을 추가했다. Bash 구문과 잘못된 날짜 형식 거부를 확인했다. AWS 로그인과 인스턴스 생성, 타이머 적용은 미실행이다.
 - Windows Docker Desktop의 디스크 이미지를 `D:\DockerDesktop-Data\DockerDesktopWSL`로 이전했다. C 드라이브 여유 공간은 1.57GiB에서 7.91GiB로 늘었다. 기존 PostgreSQL 및 Neo4j 컨테이너를 다시 실행하고 상태 검사, PostgreSQL `SELECT 1`, Neo4j 서비스 노드 6개 조회를 확인했다. 로컬 Vite, API, readiness, PostgreSQL 이상 탐지·영향 범위·검색 요청과 실제 Ollama `qwen3:1.7b` 응답을 확인했다. Cloudflare 프로세스 실행을 확인했으며 외부 요청은 검증하지 않았다.
 - 무료 시연 배포 기본 경로를 Vercel Hobby, Render Free, Neo4j AuraDB Free, 기존 Cloudflare·Ollama로 바꿨다. Render Blueprint 파싱, 배포 대상 Pytest 2건, Vite 빌드를 통과했다. 전체 Pytest는 19건이 통과했고 로컬 PostgreSQL 인증이 실패하여 통합 테스트 1건이 실패했다. Render, AuraDB, Vercel, 기존 Tunnel·Access의 원격 연결은 미검증이다.

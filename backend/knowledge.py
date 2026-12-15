@@ -77,7 +77,7 @@ def search(query, source=None, mode="hybrid", limit=4):
     if driver:
         from neo4j import Query
 
-        with driver.session() as session:
+        with driver.session(database=os.getenv("NEO4J_DATABASE") or None) as session:
             records = session.run(Query(GRAPH_QUERY, timeout=4), source=source, depth=5)
             graph_distances = {record["id"]: record["hops"] for record in records if record["id"] in DOCUMENTS}
     elif mode != "vector" and source:
@@ -111,19 +111,22 @@ def seed_neo4j():
     driver = graph_driver()
     if driver is None:
         raise RuntimeError("Set NEO4J_URI and NEO4J_PASSWORD to seed Neo4j.")
-    driver.execute_query("CREATE CONSTRAINT service_id IF NOT EXISTS FOR (n:Service) REQUIRE n.id IS UNIQUE")
-    driver.execute_query("CREATE CONSTRAINT evidence_id IF NOT EXISTS FOR (n:Evidence) REQUIRE n.id IS UNIQUE")
-    driver.execute_query("CREATE CONSTRAINT opsgraph_scenario_id IF NOT EXISTS FOR (n:Scenario) REQUIRE n.id IS UNIQUE")
-    driver.execute_query(
+    def execute(statement, **parameters):
+        return driver.execute_query(statement, parameters_=parameters, database_=os.getenv("NEO4J_DATABASE") or None)
+
+    execute("CREATE CONSTRAINT service_id IF NOT EXISTS FOR (n:Service) REQUIRE n.id IS UNIQUE")
+    execute("CREATE CONSTRAINT evidence_id IF NOT EXISTS FOR (n:Evidence) REQUIRE n.id IS UNIQUE")
+    execute("CREATE CONSTRAINT opsgraph_scenario_id IF NOT EXISTS FOR (n:Scenario) REQUIRE n.id IS UNIQUE")
+    execute(
         "UNWIND $edges AS edge MERGE (s:Service {id:edge[0]}) MERGE (t:Service {id:edge[1]}) "
         "MERGE (s)-[:DEPENDS_ON]->(t)", edges=DEPENDENCIES,
     )
-    driver.execute_query(
+    execute(
         "UNWIND $docs AS doc MATCH (s:Service {id:doc.service}) "
         "MERGE (e:Evidence {id:doc.id}) SET e += doc MERGE (s)-[:HAS_EVIDENCE]->(e)",
         docs=[dict(zip(("service", "kind", "title", "text"), row), id=key) for key, row in DOCUMENTS.items()],
     )
-    driver.execute_query(
+    execute(
         "UNWIND $links AS link MATCH (doc:Evidence {id:link[0]}) "
         "MERGE (scenario:Scenario {id:link[1]}) MERGE (doc)-[:DESCRIBES]->(scenario)",
         links=list(EVIDENCE_SCENARIO.items()),

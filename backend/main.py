@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import os
 from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID, uuid4
@@ -107,7 +108,7 @@ def ready():
     try:
         graph_db = graph_driver()
         if graph_db:
-            graph_db.verify_connectivity()
+            graph_db.execute_query("RETURN 1", database_=os.getenv("NEO4J_DATABASE") or None)
         if not readings("postgres", 1)["rows"]:
             raise RuntimeError("No telemetry")
     except Exception as error:
