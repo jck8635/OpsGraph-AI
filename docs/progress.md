@@ -30,6 +30,8 @@
 
 ## 남은 범위
 
+- Vercel Hobby의 프런트엔드 배포, Render Free의 API health·CORS·인증, Vercel에서 데모 코드로 대시보드 접속을 확인했다. Render의 Bolt 연결에서 readiness가 503을 반환해 Aura HTTPS Query API를 적용했다. 새 코드로 실제 AuraDB 시드와 PostgreSQL 근거 조회를 검증했다.
+
 - OpsGraph 전용 AuraDB Free에 기존 합성 데이터 시드를 HTTPS Query API로 적재해 서비스 노드 6개와 근거 노드 8개를 확인했다. 이 인스턴스의 다운로드 파일이 별도 DB 이름을 제공하므로 Neo4j 질의와 공개 배포에 `NEO4J_DATABASE`를 연결했다.
 
 - 단기 AWS 시연을 위한 EC2 자동 중지 타이머 스크립트와 사용법을 추가했다. Bash 구문과 잘못된 날짜 형식 거부를 확인했다. AWS 로그인과 인스턴스 생성, 타이머 적용은 미실행이다.

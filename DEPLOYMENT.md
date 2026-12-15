@@ -26,6 +26,7 @@ Neo4j Aura 콘솔에서 **AuraDB Free** 전용 인스턴스를 만들고 접속 
 ```powershell
 $env:NEO4J_URI = Read-Host 'OpsGraph AuraDB neo4j+s:// 주소'
 $env:NEO4J_DATABASE = Read-Host '접속 파일의 NEO4J_DATABASE'
+$env:NEO4J_HTTP_API = '1'
 $env:NEO4J_USER = 'neo4j'
 $auraPassword = Read-Host 'OpsGraph AuraDB 비밀번호' -AsSecureString
 $env:NEO4J_PASSWORD = [System.Net.NetworkCredential]::new('', $auraPassword).Password
@@ -33,7 +34,7 @@ try {
     .\.venv312\Scripts\python.exe -m backend.knowledge
     if ($LASTEXITCODE -ne 0) { throw 'Neo4j seed failed.' }
 }
-finally { Remove-Item Env:NEO4J_URI, Env:NEO4J_DATABASE, Env:NEO4J_USER, Env:NEO4J_PASSWORD; $auraPassword.Dispose() }
+finally { Remove-Item Env:NEO4J_URI, Env:NEO4J_DATABASE, Env:NEO4J_HTTP_API, Env:NEO4J_USER, Env:NEO4J_PASSWORD; $auraPassword.Dispose() }
 ```
 
 시드 명령은 전용 DB에 합성 서비스·장애 근거를 적재한다. 개발 가상환경이 없다면 README의 로컬 설치를 먼저 진행한다. [AuraDB Free 한도](https://neo4j.com/docs/aura/quotas-and-limits/)

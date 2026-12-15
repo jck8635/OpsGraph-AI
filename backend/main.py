@@ -13,7 +13,7 @@ from langgraph.types import Command
 from pydantic import BaseModel, Field
 
 from backend.agent import ProviderTimeout, workflow
-from backend.knowledge import graph_driver, search
+from backend.knowledge import graph_query, search
 from backend.production import configure_production
 from backend.repository import history, readings
 from backend.topology import DEPENDENCIES, SERVICES, impact
@@ -106,9 +106,8 @@ def health():
 @api.get("/ready")
 def ready():
     try:
-        graph_db = graph_driver()
-        if graph_db:
-            graph_db.execute_query("RETURN 1", database_=os.getenv("NEO4J_DATABASE") or None)
+        if os.getenv("NEO4J_URI"):
+            graph_query("RETURN 1")
         if not readings("postgres", 1)["rows"]:
             raise RuntimeError("No telemetry")
     except Exception as error:

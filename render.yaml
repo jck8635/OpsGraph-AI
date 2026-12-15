@@ -17,5 +17,7 @@ services:
         sync: false
       - key: NEO4J_DATABASE
         sync: false
+      - key: NEO4J_HTTP_API
+        value: "1"
       - key: NEO4J_PASSWORD
         sync: false

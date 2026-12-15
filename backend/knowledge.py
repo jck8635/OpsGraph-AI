@@ -1,6 +1,8 @@
 import os
 from functools import lru_cache
+from urllib.parse import quote, urlsplit
 
+import httpx
 from neo4j import GraphDatabase
 from sklearn.feature_extraction.text import TfidfVectorizer
 
@@ -61,6 +63,32 @@ def graph_driver():
                                 connection_timeout=3, connection_acquisition_timeout=5)
 
 
+def graph_query(statement, **parameters):
+    database = os.getenv("NEO4J_DATABASE") or None
+    if os.getenv("NEO4J_HTTP_API") == "1":
+        uri = urlsplit(os.environ["NEO4J_URI"])
+        if uri.scheme != "neo4j+s" or not uri.hostname or uri.username or uri.password or not database:
+            raise RuntimeError("Set the secure Aura URI and database name.")
+        url = f"https://{uri.hostname}/db/{quote(database, safe='')}/query/v2"
+        response = httpx.post(
+            url,
+            auth=(os.getenv("NEO4J_USER", "neo4j"), os.environ["NEO4J_PASSWORD"]),
+            json={"statement": statement, "parameters": parameters},
+            timeout=5,
+        )
+        response.raise_for_status()
+        result = response.json()
+        if result.get("errors"):
+            raise RuntimeError("Aura Query API rejected the query.")
+        data = result.get("data", {})
+        return [dict(zip(data["fields"], row)) for row in data.get("values", [])]
+
+    from neo4j import Query
+
+    with graph_driver().session(database=database) as session:
+        return list(session.run(Query(statement, timeout=4), parameters))
+
+
 @lru_cache(maxsize=1)
 def vector_index():
     vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words="english")
@@ -72,14 +100,11 @@ def search(query, source=None, mode="hybrid", limit=4):
     vectorizer, matrix = vector_index()
     similarities = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
     vector_rank = [doc for doc, value in sorted(zip(DOCUMENTS, similarities), key=lambda pair: -pair[1]) if value > 0]
-    driver = graph_driver() if mode != "vector" and source else None
+    use_neo4j = bool(mode != "vector" and source and os.getenv("NEO4J_URI"))
     graph_distances = {}
-    if driver:
-        from neo4j import Query
-
-        with driver.session(database=os.getenv("NEO4J_DATABASE") or None) as session:
-            records = session.run(Query(GRAPH_QUERY, timeout=4), source=source, depth=5)
-            graph_distances = {record["id"]: record["hops"] for record in records if record["id"] in DOCUMENTS}
+    if use_neo4j:
+        records = graph_query(GRAPH_QUERY, source=source, depth=5)
+        graph_distances = {record["id"]: record["hops"] for record in records if record["id"] in DOCUMENTS}
     elif mode != "vector" and source:
         distances = {source: 0, **traverse(DEPENDENCIES, source, 5)}
         graph_distances = {doc: distances[row[0]] for doc, row in DOCUMENTS.items() if row[0] in distances}
@@ -98,7 +123,7 @@ def search(query, source=None, mode="hybrid", limit=4):
         ranked = sorted(scores, key=lambda doc: (-scores[doc], doc))
     return {
         "mode": mode,
-        "graph_backend": ("neo4j" if driver else "in-memory") if mode != "vector" and source else None,
+        "graph_backend": ("neo4j" if use_neo4j else "in-memory") if mode != "vector" and source else None,
         "evidence": [
             dict(zip(("service", "kind", "title", "text"), DOCUMENTS[doc]), id=doc,
                  graph_hops=graph_distances.get(doc))
@@ -108,25 +133,21 @@ def search(query, source=None, mode="hybrid", limit=4):
 
 
 def seed_neo4j():
-    driver = graph_driver()
-    if driver is None:
+    if not os.getenv("NEO4J_URI") or not os.getenv("NEO4J_PASSWORD"):
         raise RuntimeError("Set NEO4J_URI and NEO4J_PASSWORD to seed Neo4j.")
-    def execute(statement, **parameters):
-        return driver.execute_query(statement, parameters_=parameters, database_=os.getenv("NEO4J_DATABASE") or None)
-
-    execute("CREATE CONSTRAINT service_id IF NOT EXISTS FOR (n:Service) REQUIRE n.id IS UNIQUE")
-    execute("CREATE CONSTRAINT evidence_id IF NOT EXISTS FOR (n:Evidence) REQUIRE n.id IS UNIQUE")
-    execute("CREATE CONSTRAINT opsgraph_scenario_id IF NOT EXISTS FOR (n:Scenario) REQUIRE n.id IS UNIQUE")
-    execute(
+    graph_query("CREATE CONSTRAINT service_id IF NOT EXISTS FOR (n:Service) REQUIRE n.id IS UNIQUE")
+    graph_query("CREATE CONSTRAINT evidence_id IF NOT EXISTS FOR (n:Evidence) REQUIRE n.id IS UNIQUE")
+    graph_query("CREATE CONSTRAINT opsgraph_scenario_id IF NOT EXISTS FOR (n:Scenario) REQUIRE n.id IS UNIQUE")
+    graph_query(
         "UNWIND $edges AS edge MERGE (s:Service {id:edge[0]}) MERGE (t:Service {id:edge[1]}) "
         "MERGE (s)-[:DEPENDS_ON]->(t)", edges=DEPENDENCIES,
     )
-    execute(
+    graph_query(
         "UNWIND $docs AS doc MATCH (s:Service {id:doc.service}) "
         "MERGE (e:Evidence {id:doc.id}) SET e += doc MERGE (s)-[:HAS_EVIDENCE]->(e)",
         docs=[dict(zip(("service", "kind", "title", "text"), row), id=key) for key, row in DOCUMENTS.items()],
     )
-    execute(
+    graph_query(
         "UNWIND $links AS link MATCH (doc:Evidence {id:link[0]}) "
         "MERGE (scenario:Scenario {id:link[1]}) MERGE (doc)-[:DESCRIBES]->(scenario)",
         links=list(EVIDENCE_SCENARIO.items()),
