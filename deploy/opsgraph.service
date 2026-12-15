@@ -1,0 +1,19 @@
+[Unit]
+Description=OpsGraph AI Docker Compose
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+ConditionPathExists=/opt/opsgraph/deploy/.env.production
+ConditionPathExists=/opt/opsgraph/deploy/.env.release
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/opsgraph
+ExecStart=/bin/bash /opt/opsgraph/deploy/ops.sh start
+ExecStop=/bin/bash /opt/opsgraph/deploy/ops.sh stop
+TimeoutStartSec=240
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

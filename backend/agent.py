@@ -14,6 +14,14 @@ from backend.repository import readings
 from backend.topology import impact
 
 
+def ollama_headers():
+    return {header: os.environ[key] for header, key in (
+        ("CF-Access-Client-Id", "CF_ACCESS_CLIENT_ID"),
+        ("CF-Access-Client-Secret", "CF_ACCESS_CLIENT_SECRET"),
+        ("X-OpsGraph-Gateway-Key", "OPSGRAPH_GATEWAY_KEY"),
+    ) if os.getenv(key)}
+
+
 class Candidate(BaseModel):
     hypothesis: str = Field(min_length=1, max_length=600)
     evidence_ids: list[str] = Field(min_length=1)
@@ -61,7 +69,7 @@ async def choose_route(state: State):
         return baseline
     tool_name = "retrieve_incident_evidence"
     async with httpx.AsyncClient(timeout=12) as client:
-        response = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", json={
+        response = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", headers=ollama_headers(), json={
             "model": os.environ["LLM_MODEL"], "think": False, "stream": False,
             "messages": [
                 {"role": "system", "content": "Call the tool if the question needs service relationships or evidence. "
@@ -121,6 +129,7 @@ async def provider_assessment(provider, context):
     async with httpx.AsyncClient(timeout=timeout) as client:
         if provider == "ollama":
             response = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat",
+                                         headers=ollama_headers(),
                                          json={"model": model, "stream": False, "format": schema,
                                                "think": False, "options": {"temperature": 0, "num_predict": 480},
                                                "messages": [{"role": "user", "content": prompt}]})

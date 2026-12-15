@@ -30,6 +30,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1 -Python 'C
 
 ## 문서
 
+- [Render·Vercel·Cloudflare 무료 배포](DEPLOYMENT.md) · [기술 비교와 검증 기록](docs/deployment-decisions.md)
+
 - [설치와 환경 변수](docs/installation.md) · [실행 및 재현](docs/execution.md) · [문제 해결](docs/troubleshooting/windows.md)
 - [아키텍처](docs/architecture.md) · [기술 비교](docs/technology-comparison.md) · [ADR](docs/adr/decisions.md)
 - [실측 결과](docs/experiment-results/README.md) · [진행과 검증 상태](docs/progress.md)

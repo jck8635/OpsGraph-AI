@@ -1,0 +1,16 @@
+schemaVersion: '2.2'
+description: Deploy a GHCR image digest using the installed OpsGraph release controller.
+parameters:
+  Digest:
+    type: String
+    description: Digest returned by the OpsGraph image build.
+    allowedPattern: '^sha256:[a-f0-9]{64}$'
+    interpolationType: ENV_VAR
+mainSteps:
+  - action: aws:runShellScript
+    name: deployOpsGraph
+    inputs:
+      timeoutSeconds: '600'
+      runCommand:
+        - 'test -n "${SSM_Digest:-}" || exit 2'
+        - 'exec /bin/bash /opt/opsgraph/deploy/ops.sh deploy "$SSM_Digest"'

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: opsgraph-ai-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPSGRAPH_ENV
+        value: production
+      - key: OPSGRAPH_FRONTEND_ORIGIN
+        sync: false
+      - key: OPSGRAPH_DEMO_TOKEN
+        generateValue: true
+      - key: NEO4J_URI
+        sync: false
+      - key: NEO4J_PASSWORD
+        sync: false

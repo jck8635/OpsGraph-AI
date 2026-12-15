@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import type { Core } from 'cytoscape'
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { defaultQuestion, LanguageContext, useTranslation, type Language } from './i18n'
+import { apiFetch, apiOrigin, clearDemoSession, connectDemo, hasDemoSession } from './api'
 import './style.css'
 
 type Row = { timestamp: string; cpu: number; memory: number; latency: number; error_rate: number; requests: number; score: number; alert: boolean }
@@ -41,7 +42,7 @@ const errorLabels: Record<string, string> = {
 }
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch('/api' + path, init)
+  const response = await apiFetch(path, init)
   if (!response.ok) {
     const error = await response.json().catch(() => ({}))
     throw new Error(errorLabels[error.detail] ?? '요청에 실패했습니다 (' + response.status + ')')
@@ -149,7 +150,7 @@ function Agent({ service }: { service: string }) {
   async function analyze() {
     setBusy(true); setError(''); setRun(undefined); setSteps([])
     try {
-      const response = await fetch('/api/analysis/stream', {
+      const response = await apiFetch('/analysis/stream', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service, question, review, language }),
       })
       if (!response.ok || !response.body) throw new Error('분석을 시작할 수 없습니다.')
@@ -278,7 +279,7 @@ function Experiments() {
   })}</>
 }
 
-function App({ setLanguage }: { setLanguage: (language: Language) => void }) {
+function App({ setLanguage, disconnect }: { setLanguage: (language: Language) => void; disconnect?: () => void }) {
   const { language, t } = useTranslation()
   const [page, setPage] = useState<(typeof pages)[number]>('대시보드')
   const [service, setService] = useState('api')
@@ -301,6 +302,7 @@ function App({ setLanguage }: { setLanguage: (language: Language) => void }) {
       {pages.map(entry => <button key={entry} aria-current={entry === page ? 'page' : undefined} onClick={() => setPage(entry)}>{t(entry)}</button>)}
     </nav><div className="environment"><i /> {t("시뮬레이션 환경")}</div></aside>
     <main><header><h1>{t(page)}</h1><div className="header-controls">
+      {disconnect && <button onClick={disconnect}>{language === 'ko' ? '연결 종료' : 'Disconnect'}</button>}
       {['대시보드', '서비스 관계도', 'AI 장애 분석'].includes(page) && <label htmlFor="service">{t("서비스")} <select id="service" aria-label={t("서비스")} value={service} onChange={event => setService(event.target.value)}>{['frontend', 'api', 'postgres', 'redis', 'ai', 'llm'].map(id => <option key={id}>{id}</option>)}</select></label>}
       <label htmlFor="language">{t('언어')} <select id="language" aria-label={t('언어')} value={language} onChange={event => setLanguage(event.target.value === 'en' ? 'en' : 'ko')}>
         <option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option>
@@ -329,13 +331,42 @@ function App({ setLanguage }: { setLanguage: (language: Language) => void }) {
   </div>
 }
 
+function DemoAccess({ onConnect }: { onConnect: () => void }) {
+  const { language } = useTranslation()
+  const ko = language === 'ko'
+  const [token, setToken] = useState('')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'denied' | 'unavailable'>('idle')
+  const messages = ko
+    ? { denied: '접근 코드 또는 서버 상태를 확인하세요.', unavailable: '서버와 연결할 수 없습니다.' }
+    : { denied: 'Check the access code or server status.', unavailable: 'Unable to connect to the server.' }
+  return <main><form className="panel" onSubmit={async event => {
+    event.preventDefault()
+    setStatus('loading')
+    try {
+      if (await connectDemo(token.trim())) onConnect()
+      else setStatus('denied')
+    } catch { setStatus('unavailable') }
+  }}>
+    <h1>OpsGraph AI</h1>
+    <p>{ko ? '시연 접근 코드를 입력하세요.' : 'Enter your demo access code.'}</p>
+    <label htmlFor="demo-token">{ko ? '접근 코드' : 'Access code'} </label>
+    <input id="demo-token" type="password" autoComplete="off" required value={token} onChange={event => setToken(event.target.value)} />
+    <button disabled={status === 'loading'}>{ko ? '접속' : 'Connect'}</button>
+    {(status === 'denied' || status === 'unavailable') && <p role="alert">{messages[status]}</p>}
+  </form></main>
+}
+
 function LocalizedApp() {
   const [language, setLanguage] = useState<Language>(() => localStorage.getItem('opsgraph-language') === 'en' ? 'en' : 'ko')
+  const [connected, setConnected] = useState(hasDemoSession)
   useEffect(() => {
     document.documentElement.lang = language
     localStorage.setItem('opsgraph-language', language)
   }, [language])
-  return <LanguageContext.Provider value={language}><App setLanguage={setLanguage} /></LanguageContext.Provider>
+  return <LanguageContext.Provider value={language}>
+    {apiOrigin && !connected ? <DemoAccess onConnect={() => setConnected(true)} />
+      : <App setLanguage={setLanguage} disconnect={apiOrigin ? () => { clearDemoSession(); setConnected(false) } : undefined} />}
+  </LanguageContext.Provider>
 }
 
 createRoot(document.getElementById('root')!).render(<LocalizedApp />)

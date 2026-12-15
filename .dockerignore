@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/*.py
+!experiments/
+!experiments/*.py
+!docs/
+!docs/experiment-results/
+!docs/experiment-results/*.json
+!requirements-runtime.txt
+!Dockerfile
+!deploy/
+!deploy/smoke.py

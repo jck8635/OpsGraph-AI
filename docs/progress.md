@@ -14,6 +14,8 @@
 
 ## 현재 검증
 
+- AWS EC2·Vercel 배포 설정과 Windows Ollama Gateway를 추가했다. 로컬에서 Python 19건 통과·DB 1건 조건부 건너뜀, Chromium E2E 2건 통과, Linux 이미지·Compose·Nginx 인증 및 SSE·Neo4j·PostgreSQL 검증과 실제 Ollama Gateway 호출을 완료했다. AWS, Vercel, Cloudflare 실배포는 미검증이다. [배포 검증 기록](deployment-decisions.md#검증-기록)
+- PPT 시연용으로 기존 PostgreSQL `db_delay` 테스트 구간을 별도 로컬 프로세스에서 재생했다. Playwright Chromium으로 대시보드, 영향 그래프, 실제 Ollama 한국어 보고서, 승인 대기 화면을 캡처했다. 대시보드와 AI 분석의 최고 이상 점수 관측값, 잠재 영향 서비스, 승인 후 별도 이력 저장을 확인했다. [캡처와 실행 조건](screenshots/README.md)
 - 대시보드 헤더에 한국어·영어 선택을 추가하고 브라우저에 선택을 저장한다. 새 분석 요청은 선택한 언어를 전송하며, 보고서 생성 문구와 시뮬레이션 근거에 반영한다. 저장된 기존 보고서는 작성 언어로 조회된다. 코어 테스트 17건, 프런트엔드 빌드, Chromium E2E 2건을 통과했다. 실제 Ollama에서 PostgreSQL 보고서의 한국어 요약 및 근거를 확인했다.
 - 로컬 CPU에서 실행한 Ollama 장애 분석의 35초 응답 제한을 75초로 늘리고, 응답 시간 초과 메시지를 구분했다. 구조화 출력에 유효한 근거 ID를 전달하고, 확인되지 않은 ID를 포함한 가설을 보고서에서 제외하도록 보완했다.
 - 앱 재시작 후 실제 Ollama와 Neo4j를 사용해 `postgres`의 기본 한국어 질문이 보고서 승인 대기까지 도달하는 것을 확인했다. 시간 초과와 잘못된 근거 ID 회귀 테스트를 포함한 코어 테스트 17건이 통과했다.
@@ -28,7 +30,14 @@
 
 ## 남은 범위
 
+- 단기 AWS 시연을 위한 EC2 자동 중지 타이머 스크립트와 사용법을 추가했다. Bash 구문과 잘못된 날짜 형식 거부를 확인했다. AWS 로그인과 인스턴스 생성, 타이머 적용은 미실행이다.
+- Windows Docker Desktop의 디스크 이미지를 `D:\DockerDesktop-Data\DockerDesktopWSL`로 이전했다. C 드라이브 여유 공간은 1.57GiB에서 7.91GiB로 늘었다. 기존 PostgreSQL 및 Neo4j 컨테이너를 다시 실행하고 상태 검사, PostgreSQL `SELECT 1`, Neo4j 서비스 노드 6개 조회를 확인했다. 로컬 Vite, API, readiness, PostgreSQL 이상 탐지·영향 범위·검색 요청과 실제 Ollama `qwen3:1.7b` 응답을 확인했다. Cloudflare 프로세스 실행을 확인했으며 외부 요청은 검증하지 않았다.
+- 무료 시연 배포 기본 경로를 Vercel Hobby, Render Free, Neo4j AuraDB Free, 기존 Cloudflare·Ollama로 바꿨다. Render Blueprint 파싱, 배포 대상 Pytest 2건, Vite 빌드를 통과했다. 전체 Pytest는 19건이 통과했고 로컬 PostgreSQL 인증이 실패하여 통합 테스트 1건이 실패했다. Render, AuraDB, Vercel, 기존 Tunnel·Access의 원격 연결은 미검증이다.
+- AWS 배포 준비를 위한 Linux AMD64 프로덕션 이미지, Vercel 연결, EC2 Compose와 Nginx, 백업 및 재배포, GitHub Actions 릴리스와 OpsGraph Gateway를 작성했다. Pytest 19건 통과·1건 조건부 건너뜀, Chromium E2E 2건 통과, 프런트엔드 빌드 및 Bash 구문 검사를 확인했다.
+- 격리한 Compose에서 API 인증·CORS·health, Neo4j 검색, PostgreSQL 연결, Nginx를 통한 모의 LLM 분석 SSE·승인 저장을 검증했다. 중지·재시작 후 SQLite 데이터 보존과 세 저장소의 백업 파일 검사를 완료했다. 실제 Ollama 호출은 별도 로컬 Gateway에서 확인했다.
+- EC2 실측, GitHub 원격 릴리스와 SSM/OIDC, Vercel, Cloudflare Access 및 PickME와의 동시 호출은 미검증이다. [배포 검증 기록](deployment-decisions.md#검증-기록)
+
 - OpenAI·Gemini는 어댑터만 구현했다. 실제 클라우드 키 호출은 미검증이며 API 키가 필요하다.
 - Prometheus, Grafana, 실제 서버 수집, AWS 배포, 추가 LLM·임베딩 비교와 k6는 미구현이다.
-- Dijkstra·PageRank, Polling·WebSocket은 정성 비교 범위다. GitHub Actions는 저장소 설정을 작성했고 원격 러너 실행 기록은 없다.
+- Dijkstra·PageRank, Polling·WebSocket은 정성 비교 범위다. 초기 커밋 `d2f847c`의 원격 CI는 Pytest 17건과 Playwright 2건 통과 및 프런트엔드 빌드 성공을 기록했다. 신규 배포 워크플로의 원격 실행은 미검증이다. [초기 원격 CI](https://github.com/jck8635/OpsGraph-AI/actions/runs/49201002412)
 - 기본 시뮬레이션 전체가 한 날짜의 고정 시드에서 생성된다. 보고서 이력은 SQLite에 남고 승인 대기 상태는 API 프로세스 메모리에만 보존된다.

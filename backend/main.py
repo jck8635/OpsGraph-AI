@@ -12,7 +12,8 @@ from langgraph.types import Command
 from pydantic import BaseModel, Field
 
 from backend.agent import ProviderTimeout, workflow
-from backend.knowledge import search
+from backend.knowledge import graph_driver, search
+from backend.production import configure_production
 from backend.repository import history, readings
 from backend.topology import DEPENDENCIES, SERVICES, impact
 from experiments.dataset import ROOT
@@ -21,6 +22,7 @@ load_dotenv()
 logger = logging.getLogger("opsgraph")
 PROVIDER_TIMEOUT_MESSAGE = "AI 모델의 응답 시간이 초과됐습니다. 잠시 후 다시 시도해 주세요."
 app = FastAPI(title="OpsGraph AI")
+configure_production(app)
 api = APIRouter(prefix="/api")
 graph = workflow()
 Service = Literal["frontend", "api", "postgres", "redis", "ai", "llm"]
@@ -99,6 +101,19 @@ class SearchResponse(BaseModel):
 def health():
     return {"status": "ok", "data": "synthetic"}
 
+
+@api.get("/ready")
+def ready():
+    try:
+        graph_db = graph_driver()
+        if graph_db:
+            graph_db.verify_connectivity()
+        if not readings("postgres", 1)["rows"]:
+            raise RuntimeError("No telemetry")
+    except Exception as error:
+        logger.warning("Readiness failed (%s)", type(error).__name__)
+        raise HTTPException(503, "Service is not ready.") from None
+    return {"status": "ready"}
 
 @api.get("/services", response_model=list[ServiceStatus])
 def services():
