@@ -18,6 +18,8 @@ def configure_production(app):
     if len(token) < 32 or not token.isascii() or any(char.isspace() for char in token):
         raise RuntimeError("Set OPSGRAPH_DEMO_TOKEN to a high-entropy ASCII token of at least 32 characters.")
     if os.getenv("LLM_PROVIDER") == "ollama":
+        if not os.getenv("LLM_MODEL", "").strip():
+            raise RuntimeError("Set LLM_MODEL to the OpsGraph gateway model.")
         gateway = urlsplit(os.getenv("OLLAMA_URL", ""))
         if (gateway.scheme != "https" or not gateway.hostname or gateway.username
                 or gateway.password or gateway.path or gateway.query or gateway.fragment):
